@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cool Signup Form</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .signup-container {
+        background: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        width: 100%;
+        max-width: 350px;
+    }
+    .signup-container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+    .form-group {
+        margin-bottom: 15px;
+    }
+    .form-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #555;
+    }
+    .form-group input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        outline: none;
+        transition: border-color 0.3s;
+    }
+    .form-group input:focus {
+        border-color: #2575fc;
+    }
+    .btn {
+        width: 100%;
+        padding: 10px;
+        background: #2575fc;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    .btn:hover {
+        background: #1a5edb;
+    }
+    .error {
+        color: red;
+        font-size: 13px;
+        margin-top: -10px;
+        margin-bottom: 10px;
+    }
+</style>
+</head>
+<body>
+
+<div class="signup-container">
+    <h2>Create Account</h2>
+    <form action="https://sheetdb.io/api/v1/6ve4n84izg44f"method="POST">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="data[username]" required>
+            <div class="error" id="usernameError"></div>
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="data[email]" required>
+            <div class="error" id="emailError"></div>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="data[password]" required minlength="6">
+            <div class="error" id="passwordError"></div>
+        </div>
+        <button type="submit" class="btn">Sign Up</button>
+    </form>
+
+
+  <script>
+  const scriptURL = "https://sheetdb.io/api/v1/6ve4n84izg44f"; // Replace with your deployed Apps Script URL
+
+  document.getElementById("signupForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = {
+      username: document.getElementById("username").value,
+      email: document.getElementById("email").value,
+      password: document.getElementById("password").value
+    };
+
+    try {
+      const response = await fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json" }
+      });
+
+      const result = await response.json();
+      document.getElementById("message").innerText =
+        `${result.message} Assigned ID: ${result.id}`;
+    } catch (error) {
+      console.error("Error!", error.message);
+      document.getElementById("message").innerText = "Something went wrong.";
+    }
+  });
+</script>
+
+
+
+</body>
+</html>
